@@ -1,0 +1,25 @@
+name: flutter_vscode_logger
+description: A Flutter logging package that integrates with VS Code for real-time log viewing. View structured logs directly in VS Code debug panel.
+version: 1.0.0
+homepage: https://github.com/nurlangarash/flutter-vscode-logger
+repository: https://github.com/nurlangarash/flutter-vscode-logger
+issue_tracker: https://github.com/nurlangarash/flutter-vscode-logger/issues
+
+topics:
+  - logging
+  - debug
+  - vscode
+  - developer-tools
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+  flutter: '>=3.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
