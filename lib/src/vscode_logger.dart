@@ -78,13 +78,13 @@ class VscodeLogger {
     final json = jsonEncode(data);
     final output = '$_logTag$json';
 
-    // Always output for extension communication (required)
-    if (_useDevLog) {
-      developer.log(output, name: 'vscode_logger');
-    } else {
-      // ignore: avoid_print
-      print(output);
-    }
+    // IMPORTANT: We use print() instead of developer.log() because:
+    // - developer.log() output gets transformed by the Dart debug adapter
+    //   which adds a [logger_name] prefix that breaks JSON parsing
+    // - print() goes directly to stdout which the VS Code extension can
+    //   intercept cleanly via the debug adapter's output events
+    // ignore: avoid_print
+    print(output);
   }
 
   void _sendLog(LogEntry entry) {
@@ -110,9 +110,7 @@ class VscodeLogger {
       message: message,
       level: level,
       tag: tag,
-      stackTrace: error != null
-          ? '$error\n${stackTrace ?? StackTrace.current}'
-          : stackTrace?.toString(),
+      stackTrace: error != null ? '$error\n${stackTrace ?? StackTrace.current}' : stackTrace?.toString(),
       extra: extra,
     );
 

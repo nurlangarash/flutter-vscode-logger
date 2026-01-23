@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.0.2] - 2025-01-23
+
+### Fixed
+
+- Switched to print() for log output to ensure clean JSON parsing by VS Code extension
+- Removed useDevLog parameter as it's no longer needed
+
+### Improved
+
+- More reliable communication with VS Code extension
+- Cleaner debug console output
+
 ## [1.0.1] - 2025-01-23
 
 ### Fixed
