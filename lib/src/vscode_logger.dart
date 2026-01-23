@@ -25,23 +25,25 @@ class VscodeLogger {
   String _appName = 'Flutter App';
   LogLevel _minLevel = LogLevel.debug;
   bool _printToConsole = true;
-  bool _useDevLog = true;
 
   final _logStreamController = StreamController<LogEntry>.broadcast();
   Stream<LogEntry> get logStream => _logStreamController.stream;
 
   /// Initialize the logger
+  ///
+  /// [appName] - Application name shown in VS Code
+  /// [minLevel] - Minimum log level to display
+  /// [printToConsole] - Whether to print human-readable logs to console
+  /// [maxHistorySize] - Maximum logs to keep in memory
   void init({
     String? appName,
     LogLevel minLevel = LogLevel.debug,
     bool printToConsole = true,
-    bool useDevLog = true,
     int maxHistorySize = 1000,
   }) {
     _appName = appName ?? 'Flutter App';
     _minLevel = minLevel;
     _printToConsole = printToConsole;
-    _useDevLog = useDevLog;
     _maxHistorySize = maxHistorySize;
 
     _sendAppInfo();
@@ -75,16 +77,17 @@ class VscodeLogger {
   }
 
   void _output(Map<String, dynamic> data) {
+    // Don't output anything if printToConsole is false
+    if (!_printToConsole) return;
+
     final json = jsonEncode(data);
     final output = '$_logTag$json';
 
-    // IMPORTANT: We use print() instead of developer.log() because:
-    // - developer.log() output gets transformed by the Dart debug adapter
-    //   which adds a [logger_name] prefix that breaks JSON parsing
-    // - print() goes directly to stdout which the VS Code extension can
-    //   intercept cleanly via the debug adapter's output events
-    // ignore: avoid_print
-    print(output);
+    // Use developer.log which goes to the debug adapter
+    // The VS Code extension intercepts this from debug adapter messages
+    if (kDebugMode) {
+      developer.log(output, name: 'vscode_logger');
+    }
   }
 
   void _sendLog(LogEntry entry) {

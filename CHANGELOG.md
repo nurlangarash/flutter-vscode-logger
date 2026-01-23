@@ -2,11 +2,14 @@
 
 ## [1.0.3] - 2025-01-23
 
+### Changed
+
+- Removed unused `useDevLog` parameter from `init()` method
+
 ### Documentation
 
 - Updated README with VS Code extension v1.1.0 features
 - Documented new extension capabilities: statistics dashboard, export formats, context menu
-- Removed deprecated `useDevLog` parameter from documentation
 - Added examples for extra metadata with arrays
 
 ### Compatibility
