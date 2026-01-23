@@ -17,7 +17,7 @@ Add to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  flutter_vscode_logger: ^1.0.1
+  flutter_vscode_logger: ^1.0.2
 ```
 
 Then run:
@@ -80,7 +80,7 @@ try {
 
 ### With Extra Metadata
 
-Extra metadata is displayed as formatted JSON when you expand the log entry in VS Code.
+Extra metadata is displayed as formatted JSON when you click on the log entry in VS Code.
 
 ```dart
 logger.info(
@@ -90,6 +90,7 @@ logger.info(
     'orderId': '12345',
     'amount': 99.99,
     'currency': 'USD',
+    'items': ['Product A', 'Product B'],
   },
 );
 ```
@@ -109,7 +110,6 @@ VscodeLogger.instance.logStream.listen((entry) {
 | appName | String | 'Flutter App' | Application name shown in VS Code |
 | minLevel | LogLevel | LogLevel.debug | Minimum level to log |
 | printToConsole | bool | true | Print human-readable logs to debug console |
-| useDevLog | bool | true | Use dart:developer log |
 | maxHistorySize | int | 1000 | Maximum logs to keep in memory |
 
 ### Console Output Behavior
@@ -137,6 +137,17 @@ To view logs in VS Code, install the companion extension from VS Code Marketplac
 
 GitHub: [flutter-vscode-logger-ext](https://github.com/nurlangarash/flutter-vscode-logger-ext)
 
+### Extension Features (v1.1.0)
+
+The VS Code extension provides:
+
+- **Modern Log Detail Panel** - Click any log to see full details with gradient header, navigation between logs, collapsible sections
+- **Statistics Dashboard** - Visual charts showing log level distribution, activity by hour, top tags
+- **Multiple Export Formats** - Export to JSON, Text, CSV, or Markdown
+- **Context Menu** - Right-click to copy logs or messages
+- **Quick Filters** - Filter by level, tag, or search term
+- **Keyboard Navigation** - Use arrow keys to browse logs in detail panel
+
 ### How to Use
 
 1. Install the VS Code extension
@@ -144,11 +155,11 @@ GitHub: [flutter-vscode-logger-ext](https://github.com/nurlangarash/flutter-vsco
 3. Run your app in debug mode (F5)
 4. Open the Flutter Logger panel from the Activity Bar
 5. Logs appear automatically
-6. Click on logs with extra data to see formatted JSON
+6. Click on logs to see full details with extra data
 
 ## How It Works
 
-The package outputs structured JSON logs via `dart:developer`. The VS Code extension captures these from the debug session and displays them in a tree view. No network ports or WebSocket connections are needed.
+The package outputs structured JSON logs via `dart:developer`. The VS Code extension captures these from the debug session and displays them in a tree view with rich formatting. No network ports or WebSocket connections are needed.
 
 ## License
 
