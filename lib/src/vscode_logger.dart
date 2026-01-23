@@ -78,10 +78,13 @@ class VscodeLogger {
     final json = jsonEncode(data);
     final output = '$_logTag$json';
 
-    // Always output for extension communication (required)
+    // Send to extension via developer.log (this goes to debug console for extension to intercept)
+    // We use developer.log because it's the standard way to send structured data
+    // that VS Code extension can intercept from the debug adapter
     if (_useDevLog) {
       developer.log(output, name: 'vscode_logger');
     } else {
+      // For web or when developer.log is not available
       // ignore: avoid_print
       print(output);
     }
@@ -110,9 +113,7 @@ class VscodeLogger {
       message: message,
       level: level,
       tag: tag,
-      stackTrace: error != null
-          ? '$error\n${stackTrace ?? StackTrace.current}'
-          : stackTrace?.toString(),
+      stackTrace: error != null ? '$error\n${stackTrace ?? StackTrace.current}' : stackTrace?.toString(),
       extra: extra,
     );
 
