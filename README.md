@@ -7,7 +7,7 @@ A Flutter logging package that integrates with VS Code for real-time log viewing
 - Multiple log levels (debug, info, warning, error, fatal)
 - Tag support for categorizing logs
 - Stack trace capture for errors
-- Extra metadata support
+- Extra metadata support (displayed as formatted JSON in VS Code)
 - Cross-platform (Android, iOS, Web, Desktop)
 - Zero configuration - works automatically with VS Code debug sessions
 
@@ -17,7 +17,7 @@ Add to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  flutter_vscode_logger: ^1.0.0
+  flutter_vscode_logger: ^1.0.1
 ```
 
 Then run:
@@ -39,7 +39,7 @@ void main() {
   VscodeLogger.instance.init(
     appName: 'My App',
     minLevel: LogLevel.debug,
-    printToConsole: true,
+    printToConsole: false, // Set to false to hide human-readable logs
   );
 
   runApp(MyApp());
@@ -80,6 +80,8 @@ try {
 
 ### With Extra Metadata
 
+Extra metadata is displayed as formatted JSON when you expand the log entry in VS Code.
+
 ```dart
 logger.info(
   'Purchase completed',
@@ -87,6 +89,7 @@ logger.info(
   extra: {
     'orderId': '12345',
     'amount': 99.99,
+    'currency': 'USD',
   },
 );
 ```
@@ -105,9 +108,16 @@ VscodeLogger.instance.logStream.listen((entry) {
 |-----------|------|---------|-------------|
 | appName | String | 'Flutter App' | Application name shown in VS Code |
 | minLevel | LogLevel | LogLevel.debug | Minimum level to log |
-| printToConsole | bool | true | Print human-readable logs to console |
+| printToConsole | bool | true | Print human-readable logs to debug console |
 | useDevLog | bool | true | Use dart:developer log |
 | maxHistorySize | int | 1000 | Maximum logs to keep in memory |
+
+### Console Output Behavior
+
+- `printToConsole: true` - Shows human-readable logs like `[INFO] [TAG] message`
+- `printToConsole: false` - Hides human-readable logs
+
+Note: JSON data for VS Code extension communication always appears in debug console. This is required for the extension to capture logs.
 
 ## Log Levels
 
@@ -134,6 +144,7 @@ GitHub: [flutter-vscode-logger-ext](https://github.com/nurlangarash/flutter-vsco
 3. Run your app in debug mode (F5)
 4. Open the Flutter Logger panel from the Activity Bar
 5. Logs appear automatically
+6. Click on logs with extra data to see formatted JSON
 
 ## How It Works
 
