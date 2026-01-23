@@ -78,16 +78,13 @@ class VscodeLogger {
     final json = jsonEncode(data);
     final output = '$_logTag$json';
 
-    // Send to extension via developer.log (this goes to debug console for extension to intercept)
-    // We use developer.log because it's the standard way to send structured data
-    // that VS Code extension can intercept from the debug adapter
-    if (_useDevLog) {
-      developer.log(output, name: 'vscode_logger');
-    } else {
-      // For web or when developer.log is not available
-      // ignore: avoid_print
-      print(output);
-    }
+    // IMPORTANT: We use print() instead of developer.log() because:
+    // - developer.log() output gets transformed by the Dart debug adapter
+    //   which adds a [logger_name] prefix that breaks JSON parsing
+    // - print() goes directly to stdout which the VS Code extension can
+    //   intercept cleanly via the debug adapter's output events
+    // ignore: avoid_print
+    print(output);
   }
 
   void _sendLog(LogEntry entry) {
