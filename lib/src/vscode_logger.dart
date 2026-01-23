@@ -78,8 +78,9 @@ class VscodeLogger {
     final json = jsonEncode(data);
     final output = '$_logTag$json';
 
+    // Always output for extension communication (required)
     if (_useDevLog) {
-      developer.log(output, name: 'VscodeLogger');
+      developer.log(output, name: 'vscode_logger');
     } else {
       // ignore: avoid_print
       print(output);

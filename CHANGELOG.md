@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.0.1] - 2025-01-23
+
+### Fixed
+
+- Improved console output handling
+- Better integration with VS Code extension
+
+### Notes
+
+- The `printToConsole` parameter controls human-readable log output
+- JSON output for extension communication is always sent to debug console (required for VS Code integration)
+
 ## [1.0.0] - 2025-01-22
 
 ### Added
